@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf6">
+<meta name="description" content="Browse demo restaurants and try food ordering in Bhadradri Kothagudem with ZUVIO.">
+<title>ZUVIO · Food delivery in Bhadradri Kothagudem</title>
+<link rel="icon" href="./assets/zuvio-logo.webp">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="./common.js"></script>
+<script defer src="./demo.js"></script>
+<script defer src="./customer.js"></script>
+</head>
+<body>
+<a class="skip" href="#restaurants">Skip to restaurants</a>
+<div class="demo-strip">Public practice demo · Fictional restaurants · No real orders or payments</div>
+<header class="topbar">
+  <div class="shell nav">
+    <a class="brand" href="./" aria-label="ZUVIO home"><img src="./assets/zuvio-logo.webp" alt="" width="46" height="46"><span>ZUVIO</span></a>
+    <label class="location"><span>Deliver to</span><select id="area" aria-label="Delivery area"><option>Kothagudem</option><option>Palvancha</option></select></label>
+    <div class="nav-actions"><a class="nav-link" href="#tracking">My orders</a><button class="cartbtn" id="openCart" type="button">Cart <b id="cartCount">0</b></button></div>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-content">
+      <p class="hero-location">Bhadradri Kothagudem, Telangana</p>
+      <h1 id="hero-title">Good food.<br><em>Close to home.</em></h1>
+      <p>From biryani to tiffins, find something you’re craving.</p>
+      <a class="primary hero-button" href="#restaurants">Explore restaurants</a>
+    </div>
+    <img class="hero-photo" src="./assets/biryani.webp" alt="Chicken dum biryani with herbs and chillies" width="512" height="512" fetchpriority="high">
+  </section>
+  <section id="restaurants" aria-labelledby="restaurant-title" class="discover">
+    <div class="section-head"><h2 id="restaurant-title">Restaurants near you</h2><span id="resultCount" class="result-count" aria-live="polite"></span></div>
+    <div class="search"><span aria-hidden="true"></span><input id="search" type="search" placeholder="Search restaurants, dishes or cuisines" aria-label="Search restaurants, dishes or cuisines"></div>
+    <div class="categories" id="categories" aria-label="Filter by cuisine"></div>
+    <div class="grid" id="restaurantGrid"><p class="empty" role="status">Loading demo restaurants…</p></div>
+  </section>
+  <section id="tracking" aria-labelledby="tracking-title" class="tracking">
+    <div class="section-head"><h2 id="tracking-title">My orders</h2><a class="nav-link" href="./admin.html">Restaurant admin</a></div>
+    <p id="orderNotice" class="notice" role="status"></p>
+    <div id="orderHistory"><p class="empty">Loading your demo orders…</p></div>
+  </section>
+</main>
+<footer class="footer"><div class="shell"><strong>ZUVIO</strong><span>Bhadradri Kothagudem · Demo orders only</span></div></footer>
+<dialog id="menuModal" class="modal" aria-labelledby="menuTitle"><div class="sheet">
+  <div class="sheethead"><div><p class="tag">Demo restaurant</p><h2 id="menuTitle"></h2></div><button class="close" id="closeMenu" type="button" aria-label="Close menu">×</button></div>
+  <div id="menuItems"></div>
+  <button class="primary wide" id="menuCart" type="button">View cart</button>
+  <p id="menuNotice" class="notice" role="status"></p>
+</div></dialog>
+<dialog id="cartModal" class="modal" aria-labelledby="cartTitle"><div class="sheet">
+  <div class="sheethead"><h2 id="cartTitle">Your cart</h2><button class="close" id="closeCart" type="button" aria-label="Close cart">×</button></div>
+  <div id="cartItems"></div>
+  <form id="checkoutForm" hidden>
+    <div class="bill">
+      <div class="row"><span>Subtotal</span><span id="subtotal"></span></div>
+      <div class="row"><span>Sample delivery fee</span><span id="deliveryFee"></span></div>
+      <div class="row" id="discountLine" hidden><span>Discount</span><span id="discount"></span></div>
+      <div class="row total"><strong>Total</strong><strong id="total"></strong></div>
+    </div>
+    <details class="coupon"><summary>Have a demo coupon?</summary><div class="row"><input id="coupon" placeholder="Coupon code" maxlength="32" aria-label="Coupon code"><button class="secondary" id="applyCoupon" type="button">Apply</button></div><p class="notice">WELCOME20 takes ₹20 off a subtotal of ₹149 or more.</p><p id="couponStatus" class="notice" role="status"></p></details>
+    <label for="address">Demo delivery address</label>
+    <select id="address"><option>Demo House 12, Sample Street</option><option>Demo Flat 4, Example Colony</option></select>
+    <p class="notice address-area">Delivery area <strong id="deliveryArea"></strong> · Sample addresses only. Orders stay in this browser.</p>
+    <label for="paymentMethod">Simulated payment method</label>
+    <select id="paymentMethod"><option value="cod">Cash on delivery · simulation</option><option value="demo_upi">UPI · simulation</option></select>
+    <p class="notice">No money is charged and no delivery is made.</p>
+    <button class="primary wide" id="placeOrder" type="submit">Place demo order</button>
+    <p id="checkoutNotice" class="notice" role="status"></p>
+  </form>
+</div></dialog>
+</body>
+</html>

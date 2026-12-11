@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fffaf6">
+<title>ZUVIO · Restaurant admin</title>
+<link rel="icon" href="./assets/zuvio-logo.webp">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./admin.css">
+<script defer src="./common.js"></script>
+<script defer src="./demo.js"></script>
+<script defer src="./admin.js"></script>
+</head>
+<body>
+<div class="demo-strip">Public practice demo · Changes affect only this browser</div>
+<header class="topbar"><div class="shell nav">
+  <a class="brand" href="./" aria-label="ZUVIO home"><img src="./assets/zuvio-logo.webp" alt="" width="46" height="46"><span>ZUVIO</span></a>
+  <nav class="nav-actions" aria-label="View"><a class="nav-link" href="./">Storefront</a><a class="nav-link" href="./#tracking">My orders</a></nav>
+</div></header>
+<main class="shell admin">
+  <div class="section-head"><div><h1>Restaurant admin</h1><p class="notice">Manage demo orders for Bhadradri Kothagudem.</p></div><button class="secondary" id="refresh" type="button">Refresh orders</button></div>
+  <p id="message" role="status" class="notice"></p>
+  <div class="stats">
+    <div class="stat"><strong id="ordersCount">–</strong><span>Demo orders</span></div>
+    <div class="stat"><strong id="restCount">–</strong><span>Active restaurants</span></div>
+    <div class="stat"><strong id="sales">–</strong><span>Delivered demo value</span></div>
+  </div>
+  <section class="panel" aria-labelledby="orders-title">
+    <div class="section-head"><h2 id="orders-title">Orders</h2><input id="search" type="search" placeholder="Search demo orders" aria-label="Search demo orders"></div>
+    <div id="orders"><p class="empty">Loading demo orders…</p></div>
+  </section>
+  <details class="panel" id="catalogPanel">
+    <summary>Restaurants and menus</summary>
+    <h3>Restaurants</h3>
+    <form id="restaurantForm">
+      <label>Name <input name="name" required maxlength="100" placeholder="Fictional restaurant name"></label>
+      <label>Area <select name="area"><option>Kothagudem</option><option>Palvancha</option></select></label>
+      <button class="primary">Add restaurant</button>
+    </form>
+    <div class="tablebox"><table><thead><tr><th>Name</th><th>Area</th><th>Status</th><th>Action</th></tr></thead><tbody id="restaurants"></tbody></table></div>
+    <h3>Menu management</h3>
+    <form id="menuForm">
+      <label>Restaurant <select name="restaurant_id" id="restaurantSelect" required></select></label>
+      <label>Dish <input name="name" required maxlength="120" placeholder="Dish name"></label>
+      <label>Cuisine <input name="category" required maxlength="60" placeholder="Cuisine"></label>
+      <label>Price (₹) <input name="price" type="number" min="1" max="10000" step="1" required></label>
+      <label>Description <input name="description" required maxlength="300"></label>
+      <button class="primary">Add dish</button>
+    </form>
+    <div class="tablebox"><table><thead><tr><th>Dish</th><th>Restaurant</th><th>Price</th><th>Availability</th><th>Action</th></tr></thead><tbody id="menu"></tbody></table></div>
+  </details>
+  <details class="panel">
+    <summary>Demo coupons</summary>
+    <form id="couponForm">
+      <label>Code <input name="code" required minlength="3" maxlength="32"></label>
+      <label>Discount (₹) <input name="discount" type="number" min="1" max="10000" required></label>
+      <label>Minimum subtotal (₹) <input name="minimum" type="number" min="1" max="1000000" required></label>
+      <button class="primary">Create coupon</button>
+    </form>
+    <div class="tablebox"><table><thead><tr><th>Code</th><th>Discount</th><th>Minimum</th><th>Status</th><th>Action</th></tr></thead><tbody id="coupons"></tbody></table></div>
+  </details>
+</main>
+</body>
+</html>
